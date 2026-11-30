@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3efe4" />
+    <meta
+      name="description"
+      content="20 հարցից բաղկացած ընդունելության թեստ փակ IT համայնքի համար՝ Computer Science, Linux, ցանցեր, ծրագրավորման լեզուներ, Git և AI։"
+    />
+    <title>Ընդունելության թեստ — HayCode community</title>
+    <link rel="icon" href="/logo-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Գլխավոր էջ">
+        <img class="brand-logo" src="/logo-mark.svg" alt="" width="46" height="46" />
+        <span class="brand-text"><strong>HayCode</strong><span> community</span></span>
+      </a>
+      <div class="topbar-note">
+        <span class="status-dot" aria-hidden="true"></span>
+        փակ ընդունելություն
+      </div>
+    </header>
+
+    <main class="shell">
+      <section id="screen-intro" class="screen is-active" aria-labelledby="intro-title">
+        <div class="intro-grid">
+          <div class="intro-copy">
+            <p class="eyebrow"><span></span> ընդունելության թեստ</p>
+            <h1 id="intro-title">Ստուգիր՝<br />արդյոք սա քո <span class="keep-together"><em>մակարդակն</em> է։</span></h1>
+            <p class="lead">
+              Փակ համայնք IT մասնագետների համար, որտեղ գնահատում են հիմքը, այլ ոչ թե
+              գեղեցիկ խոսքերը։ Անցիր թեստը, ցույց տուր իրական գիտելիքներդ և հայտնվիր քո
+              մարդկանց շրջապատում։
+            </p>
+
+            <ul class="stats" aria-label="Թեստի պարամետրերը">
+              <li>
+                <strong id="stat-questions">20</strong>
+                <span>հարց</span>
+              </li>
+              <li>
+                <strong id="stat-minutes">20</strong>
+                <span>րոպե</span>
+              </li>
+              <li>
+                <strong id="stat-threshold">70%</strong>
+                <span>շեմ</span>
+              </li>
+              <li>
+                <strong id="stat-topics">6</strong>
+                <span>թեմա</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="start-card">
+            <div class="start-card-brand">
+              <img src="/logo.svg" alt="HayCode community" width="138" height="138" />
+              <span class="start-card-stamp" aria-hidden="true">2026</span>
+            </div>
+            <div class="card-head">
+              <p class="card-kicker">մուտքի հայտ</p>
+              <h2>Սկսիր օգտանունից</h2>
+              <p>Արդյունքը կկապվի քո Telegram-հաշվի հետ և կուղարկվի մոդերատորին։</p>
+            </div>
+
+            <form id="start-form" novalidate>
+              <label for="username">Telegram-օգտանուն</label>
+              <div class="input-shell">
+                <span class="input-prefix" aria-hidden="true">@</span>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  inputmode="latin"
+                  autocomplete="username"
+                  spellcheck="false"
+                  placeholder="your_username"
+                  maxlength="64"
+                  required
+                />
+              </div>
+              <p class="field-hint">Կարող ես տեղադրել t.me/username հղումը</p>
+              <p id="start-error" class="form-error" role="alert" hidden></p>
+              <button id="start-btn" class="btn btn-primary" type="submit">
+                <span>Սկսել թեստը</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </button>
+            </form>
+
+            <ul class="rules">
+              <li id="rule-attempts">Մեկ փորձ 24 ժամվա ընթացքում</li>
+              <li id="rule-integrity">
+                Ակտիվ թեստում 3 խախտումից հետո արդյունքը կչեղարկվի
+              </li>
+              <li>Պատասխանները ստուգում է սերվերը, ոչ թե բրաուզերը</li>
+              <li>Արդյունքն ուղարկվում է մոդերատորին Telegram-ով</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-quiz" class="screen" aria-labelledby="quiz-title">
+        <div class="quiz-head">
+          <div class="quiz-head-main">
+            <p class="eyebrow eyebrow-sm"><span></span> <span id="quiz-username">@</span></p>
+            <h2 id="quiz-title" class="sr-only">Թեստի հարցեր</h2>
+            <p class="quiz-counter">
+              <span id="question-counter">Հարց 1 / 20</span>
+              <span class="dot-sep" aria-hidden="true">·</span>
+              <span id="question-topic">Համակարգչային գիտություն</span>
+            </p>
+          </div>
+          <div class="quiz-head-side">
+            <div id="timer" class="timer">
+              <span class="timer-label">մնացել է</span>
+              <span id="timer-value">20:00</span>
+            </div>
+            <div id="integrity-badge" class="integrity-badge" hidden>Խախտումներ՝ 0 / 3</div>
+          </div>
+        </div>
+
+        <div
+          class="progress-track"
+          id="progress-track"
+          role="progressbar"
+          aria-label="Թեստի առաջընթաց"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="question-card">
+          <p id="question-text" class="question-text"></p>
+          <div id="options" class="options" role="group" aria-label="Պատասխանների տարբերակներ"></div>
+          <p id="quiz-error" class="form-error" role="alert" hidden></p>
+        </div>
+
+        <div class="quiz-actions">
+          <button id="next-btn" class="btn btn-primary" type="button" disabled>
+            <span>Առաջ</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="screen-result" class="screen" aria-labelledby="result-title">
+        <div class="result-card">
+          <div class="result-hero">
+            <div id="score-ring" class="score-ring" style="--pct: 0">
+              <div class="score-ring-inner">
+                <span id="score-percent">0%</span>
+                <span id="score-ratio">0 / 0</span>
+              </div>
+            </div>
+            <div class="result-copy">
+              <span id="result-badge" class="badge">արդյունք</span>
+              <h2 id="result-title">Թեստն ավարտված է</h2>
+              <p id="result-text" class="result-text"></p>
+              <p id="result-meta" class="result-meta"></p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="breakdown-head">
+            <h3>Ըստ թեմաների</h3>
+            <span id="result-threshold">շեմը՝ 70%</span>
+          </div>
+          <div id="breakdown" class="breakdown"></div>
+
+          <div class="result-actions">
+            <button id="restart-btn" class="btn btn-ghost" type="button">Գլխավոր էջ</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="integrity-overlay" class="integrity-overlay" hidden>
+      <div
+        class="integrity-dialog"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="integrity-title"
+        aria-describedby="integrity-text"
+      >
+        <p class="integrity-kicker">անվտանգության ստուգում</p>
+        <h2 id="integrity-title">Գրանցվել է խախտում</h2>
+        <p id="integrity-text" class="integrity-text"></p>
+        <button id="integrity-action" class="btn btn-primary" type="button">Շարունակել</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>HayCode community</span>
+      <span>մուտքը՝ թեստի արդյունքով</span>
+    </footer>
+  </body>
+</html>
