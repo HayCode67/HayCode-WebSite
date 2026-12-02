@@ -42,6 +42,7 @@ const el = {
   integrityTitle: document.querySelector('#integrity-title'),
   integrityText: document.querySelector('#integrity-text'),
   integrityAction: document.querySelector('#integrity-action'),
+  stampYear: document.querySelector('.start-card-stamp'),
 };
 
 const state = {
@@ -503,7 +504,8 @@ async function submitCurrent() {
     state.submitting = false;
 
     if (error.code === 'expired') {
-      resetToIntro(error.message || 'Թեստի ժամանակը լրացել է։');
+      state.selectedOptionId = undefined;
+      await finishQuiz(true);
       return;
     }
 
@@ -542,11 +544,7 @@ async function finishQuiz(auto = false) {
           integrityViolations: state.integrityViolations,
         });
       } catch (error) {
-        if (error.code === 'expired') {
-          resetToIntro(error.message || 'Թեստի ժամանակը լրացել է։');
-          return;
-        }
-        if (error.code !== 'session_not_found' && error.code !== 'question_mismatch') throw error;
+        if (!['expired', 'session_not_found', 'question_mismatch'].includes(error.code)) throw error;
       }
 
       if (answerResult?.done) {
@@ -640,7 +638,6 @@ function showResult(result) {
   const disqualified = Boolean(result.disqualified);
   const passed = Boolean(result.passed) && !disqualified;
 
-  el.scoreRing.style.setProperty('--pct', String(percent));
   el.scoreRing.classList.toggle('is-pass', passed);
   el.scoreRing.classList.toggle('is-fail', !passed);
   el.scorePercent.textContent = `${percent}%`;
@@ -880,6 +877,7 @@ function bindEvents() {
   });
 }
 
+if (el.stampYear) el.stampYear.textContent = String(new Date().getFullYear());
 bindEvents();
 loadConfig();
 

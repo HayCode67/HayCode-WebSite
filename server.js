@@ -26,7 +26,7 @@ function numberFromEnv(name, fallback) {
   return Number.isFinite(value) ? value : fallback;
 }
 
-const PORT = Math.max(1, Math.floor(numberFromEnv('PORT', 3000)));
+const PORT = Math.min(65535, Math.max(1, Math.floor(numberFromEnv('PORT', 3000))));
 const HOST = process.env.HOST || '0.0.0.0';
 const QUIZ_TOTAL = Math.max(
   1,
@@ -173,10 +173,15 @@ function attemptWindowMs() {
   return ATTEMPT_WINDOW_HOURS * 60 * 60 * 1000;
 }
 
+function attemptList(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter((timestamp) => Number.isFinite(timestamp));
+}
+
 function pruneAttempts(username) {
   const now = Date.now();
-  const list = (attempts[username] || []).filter(
-    (timestamp) => Number.isFinite(timestamp) && now - timestamp < attemptWindowMs(),
+  const list = attemptList(attempts[username]).filter(
+    (timestamp) => now - timestamp < attemptWindowMs(),
   );
   attempts[username] = list;
   return list;
@@ -184,9 +189,10 @@ function pruneAttempts(username) {
 
 function attemptState(username) {
   const list = pruneAttempts(username);
+  const limited = MAX_ATTEMPTS > 0 && list.length >= MAX_ATTEMPTS;
   return {
     count: list.length,
-    nextAt: list.length ? Math.min(...list) + attemptWindowMs() : null,
+    nextAt: limited ? Math.min(...list) + attemptWindowMs() : null,
   };
 }
 
@@ -198,11 +204,22 @@ function persistAttempts() {
   return persistChain;
 }
 
+async function recordAttempt(username) {
+  attempts[username] = [...pruneAttempts(username), Date.now()];
+  await persistAttempts();
+}
+
 async function loadAttempts() {
   try {
     const raw = await readFile(ATTEMPTS_FILE, 'utf8');
     const parsed = JSON.parse(raw);
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) attempts = parsed;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
+    attempts = {};
+    for (const [username, list] of Object.entries(parsed)) {
+      if (!/^@[a-z][a-z0-9_]{4,31}$/.test(username)) continue;
+      const clean = attemptList(list);
+      if (clean.length) attempts[username] = clean;
+    }
   } catch (error) {
     if (error.code !== 'ENOENT') console.warn('[storage] չհաջողվեց բեռնել attempts:', error.message);
   }
@@ -358,6 +375,7 @@ async function handleStart(req, res) {
 
   sessions.set(session.id, session);
   activeByUser.set(username, session.id);
+  await recordAttempt(username);
 
   console.log(`[quiz] սկիզբ ${username}, հարցեր՝ ${session.questions.length}, IP: ${getClientIp(req)}`);
   return sendJson(res, 200, publicSession(session));
@@ -385,9 +403,6 @@ async function finalizeSession(session, res, options = {}) {
   const passed = !disqualified && (score / total) * 100 >= PASS_PERCENT;
 
   dropSession(session);
-
-  attempts[session.username] = [...pruneAttempts(session.username), Date.now()];
-  await persistAttempts();
 
   const submission = {
     id: crypto.randomUUID(),
@@ -506,8 +521,11 @@ async function handleFinish(req, res) {
     throw new HttpError(404, 'session_not_found', 'Թեստը չի գտնվել։ Սկսիր նորից։');
   }
 
+  const expired = Date.now() > session.deadline;
   touchIntegrity(session, body.integrityViolations);
-  return finalizeSession(session, res, { autoSubmitted: Boolean(body.autoSubmitted) });
+  return finalizeSession(session, res, {
+    autoSubmitted: Boolean(body.autoSubmitted) || expired,
+  });
 }
 
 async function serveStatic(req, res, url) {
