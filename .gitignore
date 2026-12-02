@@ -1,5 +1,1 @@
-node_modules/
-.env
-storage/*.json
-storage/*.jsonl
-!storage/.gitkeep
+token.txt
