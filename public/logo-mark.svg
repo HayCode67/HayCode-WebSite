@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="markTitle markDesc">
+  <title id="markTitle">HayCode community</title>
+  <desc id="markDesc">Երեք միացված մարդիկ և կոդի պատուհան HayCode համայնքի նշանում։</desc>
+
+  <g fill="none" stroke="#d8d6cf" stroke-width="9" stroke-linecap="round">
+    <path d="M270 58 L336 23" />
+    <path d="M280 79 L346 44" />
+    <path d="M290 100 L356 65" />
+    <path d="M24 302 L90 267" />
+    <path d="M24 281 L90 246" />
+    <path d="M24 260 L90 225" />
+  </g>
+
+  <circle cx="180" cy="175" r="108" fill="none" stroke="#2f3540" stroke-width="11" />
+  <circle cx="72" cy="175" r="10" fill="#ffffff" stroke="#2f3540" stroke-width="5" />
+  <circle cx="288" cy="175" r="10" fill="#ffffff" stroke="#2f3540" stroke-width="5" />
+  <circle cx="180" cy="283" r="10" fill="#ffffff" stroke="#2f3540" stroke-width="5" />
+
+  <text x="96" y="190" font-family="Arial, sans-serif" font-size="44" fill="#8a8a8a">{</text>
+  <text x="252" y="190" font-family="Arial, sans-serif" font-size="44" fill="#8a8a8a">}</text>
+
+  <rect x="120" y="135" width="120" height="80" rx="12" fill="#2e333b" />
+  <circle cx="136" cy="150" r="4" fill="#d71920" />
+  <circle cx="150" cy="150" r="4" fill="#0f4fa8" />
+  <circle cx="164" cy="150" r="4" fill="#f7941d" />
+  <text x="180" y="186" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="30" font-weight="700" fill="#ffffff">&lt;/&gt;</text>
+  <rect x="216" y="198" width="14" height="5" rx="2.5" fill="#f7941d" />
+
+  <g>
+    <circle cx="180" cy="70" r="40" fill="#d71920" />
+    <circle cx="180" cy="60" r="10" fill="#ffffff" />
+    <path d="M161 95 C161 81 169 73 180 73 C191 73 199 81 199 95 Z" fill="#ffffff" />
+  </g>
+  <g>
+    <circle cx="88" cy="245" r="40" fill="#0f4fa8" />
+    <circle cx="88" cy="235" r="10" fill="#ffffff" />
+    <path d="M69 270 C69 256 77 248 88 248 C99 248 107 256 107 270 Z" fill="#ffffff" />
+  </g>
+  <g>
+    <circle cx="272" cy="245" r="40" fill="#f7941d" />
+    <circle cx="272" cy="235" r="10" fill="#ffffff" />
+    <path d="M253 270 C253 256 261 248 272 248 C283 248 291 256 291 270 Z" fill="#ffffff" />
+  </g>
+</svg>
