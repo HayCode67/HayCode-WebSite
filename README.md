@@ -1,137 +1,32 @@
-# HayCode community
+# HayCode Community Entrance Test
 
-Ընդունելության թեստ փակ IT համայնքի համար։ Մարդը մուտքագրում է իր Telegram-օգտանունը, անցնում է թեստը վեց թեմայով, և արդյունքը կարող է ուղարկել մոդերատորին որպես սքրինշոթ կամ արդյունքի կոդ։
+An entrance test for the **HayCode** community. Applicants enter their Telegram username, complete a short assessment across six IT topics, and receive a result that can be shared with the moderators for review.
 
-Այս տարբերակը **լրիվ ստատիկ է** և նախատեսված է **GitHub Pages**-ի համար. ոչ սերվեր, ոչ npm կախվածություն, ոչ build։ Ամբողջ տրամաբանությունը աշխատում է բրաուզերում։
+## About
 
-## Կարևոր սահմանափակում
+HayCode is a closed community of IT professionals. This test is a lightweight way to check whether an applicant has solid fundamentals before joining. It is not a formal exam — it is a filter that helps the community get to know the person behind the application.
 
-Քանի որ Pages-ը տալիս է միայն ստատիկ ֆայլեր, հարցերի ճիշտ պատասխանները գտնվում են բրաուզերի JS-ում։ Դա նշանակում է.
+## How it works
 
-- թեստը պաշտպանված չէ բացարձակ խախտումներից.
-- արդյունքի կոդը և սքրինշոթը կարելի է կեղծել.
-- փորձերի սահմանաչափը պահվում է միայն տվյալ բրաուզերի `localStorage`-ում։
+- The applicant enters a Telegram username.
+- The test serves 20 randomly selected questions from a bank of 48.
+- Questions and answer options are shuffled on every attempt.
+- A timer limits how long the test can be taken.
+- Answers are submitted one at a time, and the result is calculated at the end.
+- The result screen shows the score, percentage, and a breakdown by topic.
+- The applicant receives a result code and can share the result with the moderators via screenshot or Telegram.
 
-Սա լավ «ֆիլտր» է համայնքի մուտքի համար, բայց ոչ լիարժեք քննություն։ Եթե պետք է խստացված ստուգում, պետք է առանձին backend (օրինակ՝ Cloudflare Pages Functions կամ Vercel/Render)։
+## Topics
 
-## Թեստի թեմաները
-
-- Համակարգչային գիտություն
+- Computer Science
 - Linux
-- Ցանցեր
-- Ծրագրավորման լեզուներ
+- Networking
+- Programming Languages
 - Git / GitHub
-- Արհեստական բանականություն
+- Artificial Intelligence
 
-Յուրաքանչյուր թեմայում 8 հարց կա։ Լռելյայն թեստը հավաքվում է 20 պատահական հարցից՝ 3-4 հարց յուրաքանչյուր թեմայից։ Հարցերի և պատասխանների հերթականությունը խառնվում է։
+Each topic contains 8 questions. A typical attempt includes 3–4 questions per topic.
 
-## Լոկալ ստուգում
+## Fair play
 
-Քանի որ օգտագործվում են ES-մոդուլներ, էջը պետք է բացել HTTP-սերվերով, ոչ թե `file://`-ով։
-
-```bash
-npx serve public
-# կամ
-python3 -m http.server 3000 --directory public
-```
-
-Բացիր http://localhost:3000։
-
-## Դեպլոյ GitHub Pages-ում
-
-1. Հրապարակիր ռեպոն GitHub-ում (`main` ճյուղ)։
-2. Բացիր **Settings → Pages**։
-3. **Build and deployment → Source** դաշտում ընտրիր **GitHub Actions**։
-4. Ամեն `main` push-ից հետո աշխատում է `.github/workflows/deploy-pages.yml`-ը և հրապարակում `public/` պանակը։
-5. Կայքը հասանելի կլինի՝
-   - `https://<username>.github.io/<repo>/` նախագծի համար;
-   - `https://<username>.github.io/` եթե ռեպոն `<username>.github.io` է։
-
-Կարող ես նաև ձեռքով գործարկել workflow-ը **Actions → Deploy to GitHub Pages → Run workflow**-ով։
-
-Բոլոր ուղիները հարաբերական են (`./app.js`, `./styles.css`), այնպես որ ենթապանակում հրապարակելը խնդիր չէ։
-
-Նշում՝ անվճար plan-ով Pages-ը սովորաբար հասանելի է **հանրային** ռեպոյի համար։ Փակ ռեպոյից հրապարակելու համար կարող է պահանջվել վճարովի GitHub plan։
-
-## Կարգավորումներ
-
-Թեստի պարամետրերը գրված են `public/config.js`-ում.
-
-```js
-export const CONFIG = {
-  total: 20, // հարցերի քանակը
-  timeLimitSec: 1200, // 20 րոպե
-  passPercent: 70, // անցող շեմը
-  maxAttempts: 1, // փորձերը պատուհանում (0՝ առանց սահմանի)
-  attemptWindowHours: 24, // փորձերի պատուհանը
-  maxIntegrityViolations: 3, // խախտումների սահմանը
-};
-```
-
-## Ինչպես փոխել հարցերը
-
-Հարցերը գտնվում են `public/data/questions.js`-ում.
-
-```js
-{
-  id: 'cs-09',
-  topic: 'cs',
-  difficulty: 'medium',
-  question: 'Հարցի տեքստը։',
-  options: ['Տարբերակ 1', 'Տարբերակ 2', 'Տարբերակ 3', 'Տարբերակ 4'],
-  answer: 2, // ճիշտ տարբերակի ինդեքսը՝ սկսած 0-ից
-}
-```
-
-Պահանջներ.
-
-- `id`-ն եզակի է;
-- `topic`-ը `TOPICS`-ի բանալիներից մեկն է՝ `cs`, `linux`, `networking`, `languages`, `git`, `ai`;
-- `options`-ում չորս տարբերակ կա;
-- `answer`-ը ցույց է տալիս ճիշտ տարբերակը մինչև խառնելը։
-
-Եթե ցանկանում ես ավելի երկար թեստ, մեծացրու `CONFIG.total`-ը։ Հարցերը բաշխվում են թեմաների միջև հավասար, իսկ ավելորդերը լրացվում են պատահական թեմաներից։ Եթե հարցերը քիչ են, թեստը կվերցնի բոլոր հասանելիները։
-
-## Արդյունքը և ուղարկումը
-
-Թեստն ավարտելուց հետո ցուցադրվում է.
-
-- հաշիվը և տոկոսը,
-- բաշխվածությունը ըստ թեմաների,
-- **արդյունքի կոդ**՝ `HC1-...` ձևաչափով,
-- **«Պատճենել»** կոճակ,
-- **«Ուղարկել Telegram-ով»** կոճակ, որը բացում է Telegram-ի share-ը՝ պատրաստի տեքստով։
-
-Օգտատերը կարող է ուղարկել կոդը, սքրինշոթը կամ Telegram-ի միջոցով պատրաստի հաղորդագրությունը։ Կոդը պարունակում է օգտանունը, հաշիվը, տոկոսը, ամսաթիվը և ստուգիչ հեշ։ Հեշը միայն շեղում է պատահական խմբագրումից, պաշտպանություն չէ։
-
-## Փորձերի սահմանաչափը
-
-Փորձերի պատմությունը պահվում է `localStorage`-ում՝ `haycode-community:static-store:v1` բանալիով։ Սահմանաչափը զրոյացնելու կամ թեստը նորից սկսելու համար մաքրիր կայքի տվյալները բրաուզերում (DevTools → Application → Local Storage)։
-
-Ակտիվ սեսիան նույնպես պահվում է այնտեղ, այնպես որ էջը թարմացնելուց հետո կարելի է շարունակել նույն տեղից. ժամանակաչափը չի զրոյացվում։
-
-## Կառուցվածք
-
-```text
-haycode-website/
-├── public/
-│   ├── index.html
-│   ├── styles.css
-│   ├── app.js
-│   ├── config.js
-│   ├── engine.js
-│   ├── data/questions.js
-│   ├── logo.svg
-│   └── logo-mark.svg
-├── .github/workflows/deploy-pages.yml
-├── server.js            հին Node-տարբերակը (Pages-ի համար պետք չէ)
-└── README.md
-```
-
-`server.js`-ը մնացել է որպես նախկին backend-տարբերակի օրինակ։ GitHub Pages-ը այն չի օգտագործում։
-
-## Անվտանգության նշումներ
-
-- Մի commit արա իրական Telegram-տոկեններ կամ այլ գաղտնիքներ։
-- Եթե ռեպոն հանրային է, հիշիր, որ հարցերի պատասխանները տեսանելի են։
-- Խստագույն ստուգման կարիք ունենալու դեպքում օգտագործիր առանձին backend՝ պատասխանները սերվերում պահելու համար։
+The test includes a simple anti-cheat layer: fullscreen mode, blocked copy/paste shortcuts, and tracking of window changes or developer tools. Attempts are limited per applicant. These measures discourage casual cheating, but they are not a guarantee — the final decision always belongs to the moderators.
